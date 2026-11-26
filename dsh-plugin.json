@@ -1,0 +1,217 @@
+{
+  "apiVersion": 1,
+  "id": "sample.prompt-deck",
+  "name": "Prompt Deck",
+  "version": "1.0.0",
+  "description": "A copy-ready prompt library for DSH Mobile chat: four decks (Writing, Coding, Review, Research) with three templates each, a SURPRISE ME randomizer of prompt starters, flashcards on prompt anatomy, quick-pick chips and a profile card that counts the library. The new copy action puts the full prompt on the clipboard, so the flow is copy, paste, rewrite one line, send. Data only: no code, no network, no storage.",
+  "author": "DSH Mobile Samples",
+  "experimental": true,
+  "pages": [
+    {
+      "id": "deck",
+      "title": "Prompt Deck",
+      "iconKey": "spark",
+      "order": 230,
+      "body": {
+        "title": "Prompt Deck",
+        "intro": "Pick a deck, copy a prompt, paste it into a session. Every template is written to be edited: replace the <brackets>, keep the shape, send.",
+        "components": [
+          {
+            "type": "heading",
+            "text": "Twelve prompts, four decks",
+            "eyebrow": "PROMPT DECK",
+            "level": 1
+          },
+          {
+            "type": "paragraph",
+            "text": "The copy actions below put the full text on the clipboard, so the fastest path is copy, paste, rewrite one line, send. The accordion holds three templates per deck; the flashcards are the five lines that make a template work; the randomizer is for when the problem is the empty composer, not the wording."
+          },
+          {
+            "type": "randomizer",
+            "title": "Staring at an empty composer?",
+            "buttonLabel": "SURPRISE ME",
+            "options": [
+              "Ask me for the smallest useful version of what I just described, then build only that.",
+              "Summarise my last message in three bullets, then name the one decision still open.",
+              "Give me two options with a tradeoff table, recommend one, and say what would change your mind.",
+              "Name the assumption in my request most likely to be wrong, and test it in two sentences.",
+              "Rewrite this for someone with no context and five minutes to read it.",
+              "List the questions you need answered before starting, most important first.",
+              "Turn this into a checklist I can finish in one sitting.",
+              "Find the part of my plan that breaks first and propose the smallest fix."
+            ]
+          },
+          {
+            "type": "flashcards",
+            "title": "Anatomy of a prompt that works",
+            "cards": [
+              {
+                "front": "Context",
+                "back": "Who is the reader, what have they already seen, and what decision does the answer feed? One sentence each, no backstory."
+              },
+              {
+                "front": "Role",
+                "back": "Name the stance: a hostile reviewer, a staff engineer, the customer. A role narrows the search space before the model starts writing."
+              },
+              {
+                "front": "Output shape",
+                "back": "Say what you want back: three bullets, a table, a patch, a single question. Unspecified output is whatever the model feels like that day."
+              },
+              {
+                "front": "Stop condition",
+                "back": "Say when to stop: one paragraph, ask before writing code, stop after the first step. This is the line people skip most, and miss most."
+              }
+            ]
+          },
+          {
+            "type": "chips",
+            "title": "Quick asks",
+            "items": [
+              {
+                "label": "MAKE IT SHORTER",
+                "iconKey": "spark",
+                "tone": "info"
+              },
+              {
+                "label": "FIND THE BUG",
+                "iconKey": "terminal",
+                "tone": "danger"
+              },
+              {
+                "label": "PRE-MORTEM",
+                "tone": "warning"
+              },
+              {
+                "label": "NAME THE RISK",
+                "tone": "danger"
+              },
+              {
+                "label": "MAKE A PLAN",
+                "iconKey": "work"
+              },
+              {
+                "label": "EXPLAIN SIMPLY",
+                "iconKey": "list"
+              }
+            ]
+          },
+          {
+            "type": "accordion",
+            "title": "The four decks",
+            "sections": [
+              {
+                "title": "Writing",
+                "text": "1. DRAFT THE FIRST VERSION\nYou are a <role> writing for <audience>. Goal: <one sentence>. What the reader already knows: <one line>. Constraints: <length>, no jargon, one call to action. Give me a rough draft I can edit, then list the three sentences you are least sure about.\n\n2. TIGHTEN THIS\nCut the text below by 40% without losing a decision, a number or a name. Keep my voice. Return only the tightened text, then one line on what you cut and why.\n<PASTE TEXT>\n\n3. REWRITE FOR THE READER\nRewrite the text below for <audience> who has <background> and needs <decision> in <time>. Lead with the ask. Drop anything that does not change the decision.\n<PASTE TEXT>"
+              },
+              {
+                "title": "Coding",
+                "text": "1. PATCH, NOT ESSAY\nIn <file or repo>, make <change>. Constraints: keep the public API unchanged, add one test that fails before the change. Return a unified diff plus the test command. Do not refactor anything outside the change.\n\n2. FIND THE BUG BEFORE FIXING IT\nFailing behavior: <what happens>. Expected: <what should happen>. Smallest reproduction: <steps or failing test>. Name the three most likely causes, rank them, then test the top one. Do not change code until the cause is named.\n\n3. EXPLAIN LIKE I MAINTAIN IT\nWalk me through <file or function> in the order I would read it: entry point, data flow, failure paths, and the one thing that will bite the next maintainer. Quote line numbers."
+              },
+              {
+                "title": "Review",
+                "text": "1. HOSTILE REVIEW\nReview the work below as a skeptical senior <role>. Name the three weakest claims, the missing evidence, and the first question a reviewer will ask. Rank the fixes by risk, then rewrite the section that matters most.\n<PASTE WORK>\n\n2. PRE-MORTEM\nAssume this shipped and failed six weeks later. Write the most likely postmortem in five bullets, name the earliest signal we would have missed, and give me the one change to make now.\n<PASTE PLAN>\n\n3. CHECK THE MATH\nCheck every number, unit, date and owner in the text below. Label each claim verified, unverified or wrong; for anything wrong, show the correction and its source.\n<PASTE TEXT>"
+              },
+              {
+                "title": "Research",
+                "text": "1. MAP THE SPACE\nI need to understand <topic> before <decision or deadline>. Give me the five sources that define the field, the two live debates, the terms I must know, and the question an expert would ask that a beginner would not. Cite sources and dates.\n\n2. STEELMAN BOTH SIDES\nFor: <side A>. Against: <side B>. Steelman each in three bullets using the strongest evidence available, then say which survives the strongest counterargument and what evidence would change your mind.\n\n3. READ THIS AND EXTRACT\nFrom the text below, extract: decisions made, assumptions stated or implied, open questions, and any line that contradicts an earlier one. Quote where possible and flag what I should verify.\n<PASTE TEXT>"
+              }
+            ]
+          },
+          {
+            "type": "banner",
+            "title": "The one to keep",
+            "text": "The review prompt is the highest-value template here: it makes the assistant argue with your work before you ship it.",
+            "iconKey": "spark",
+            "tone": "info",
+            "actions": [
+              {
+                "label": "COPY REVIEW",
+                "type": "copy",
+                "value": "HOSTILE REVIEW\nReview the work below as a skeptical senior <role>. Name the three weakest claims, the missing evidence, and the first question a reviewer will ask. Rank the fixes by risk, then rewrite the one section that matters most.\n<PASTE WORK>"
+              },
+              {
+                "label": "OPEN SESSIONS",
+                "type": "open-screen",
+                "target": "host.screen.sessions"
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "label": "COPY WRITING",
+            "type": "copy",
+            "value": "DRAFT THE FIRST VERSION\nYou are a <role> writing for <audience>. Goal: <one sentence>. What the reader already knows: <one line>. Constraints: <length>, no jargon, one call to action. Give me a rough draft I can edit, then list the three sentences you are least sure about."
+          },
+          {
+            "label": "COPY CODING",
+            "type": "copy",
+            "value": "PATCH, NOT ESSAY\nIn <file or repo>, make <change>. Constraints: keep the public API unchanged, add one test that fails before the change. Return a unified diff plus the test command. Do not refactor anything outside the change."
+          },
+          {
+            "label": "COPY REVIEW",
+            "type": "copy",
+            "value": "HOSTILE REVIEW\nReview the work below as a skeptical senior <role>. Name the three weakest claims, the missing evidence, and the first question a reviewer will ask. Rank the fixes by risk, then rewrite the one section that matters most.\n<PASTE WORK>"
+          },
+          {
+            "label": "COPY RESEARCH",
+            "type": "copy",
+            "value": "MAP THE SPACE\nI need to understand <topic> before <decision or deadline>. Give me: the five sources that define the field, the two live debates, the terms I must know, and the question an expert would ask that a beginner would not. Cite sources and dates."
+          },
+          {
+            "label": "OPEN SESSIONS",
+            "type": "open-screen",
+            "target": "host.screen.sessions"
+          }
+        ]
+      }
+    }
+  ],
+  "profileCards": [
+    {
+      "title": "PROMPT DECK",
+      "subtitle": "Four decks, one clipboard",
+      "components": [
+        {
+          "type": "stats",
+          "title": "Library",
+          "items": [
+            {
+              "label": "DECKS",
+              "value": "4",
+              "note": "Writing, coding, review, research"
+            },
+            {
+              "label": "PROMPTS",
+              "value": "12",
+              "note": "Three templates per deck"
+            },
+            {
+              "label": "METHOD",
+              "value": "Copy",
+              "note": "Tap an action, paste in the composer",
+              "tone": "success"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "OPEN DECK",
+          "type": "open-page",
+          "target": "deck"
+        }
+      ]
+    }
+  ],
+  "composerActions": [
+    {
+      "label": "PROMPT",
+      "text": "Before you answer: ask me for the outcome and the audience in one sentence each, then give me the draft."
+    },
+    {
+      "label": "REVIEW",
+      "text": "Review my last answer as a hostile editor: name the three weakest claims, then rewrite the one that matters most."
+    }
+  ]
+}
