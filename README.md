@@ -12,8 +12,8 @@ repository contains no code.
   problem rather than the wording.
 - A **flashcard deck** on prompt anatomy (context, role, output shape, stop condition) and a chips row
   of quick asks.
-- A banner with the review prompt one tap away, plus five page actions that copy the flagship prompt
-  of each deck through the new **copy** action.
+- A banner with the review prompt one tap away, plus four page copy actions (one per deck) that put
+  the flagship prompt on the clipboard through the new **copy** action.
 - A **PROMPT DECK** card on the Your computers page with the library stats and a shortcut into the
   deck.
 - Two composer chips, **PROMPT** and **REVIEW**, that insert starter text into the draft.
